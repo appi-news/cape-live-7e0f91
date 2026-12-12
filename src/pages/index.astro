@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/core/Section.astro';
+import Field from '../components/core/Field.astro';
+import Repeat from '../components/core/Repeat.astro';
+import Image from '../components/core/Image.astro';
+import NavLink from '../components/core/NavLink.astro';
+import ContactButtons from '../components/core/ContactButtons.astro';
+import ArticleList from '../components/core/ArticleList.astro';
+import { field } from '../lib/site';
+import { COPY } from '../lib/copy';
+---
+<Layout title={field('org.name')} description={field('org.tagline')} isHome>
+  <main>
+    <Section id="hero" class="hero">
+      <Image name="hero" fallback="/assets/template/hero.jpg" alt="" width={1600} height={1067} class="hero-image" loading="eager" />
+      <div class="wrap hero-content">
+        <Field name="org.tagline" as="p" class="hero-tagline" />
+        <Field name="org.name" as="h1" class="hero-title" />
+        <NavLink to="services" requires="service" isHome class="button">{COPY.hero.cta}</NavLink>
+      </div>
+    </Section>
+
+    <Section id="about" class="band">
+      <div class="wrap about-grid">
+        <div>
+          <p class="about-kicker">{COPY.about.title}</p>
+          <Field name="org.name" as="h2" class="about-title" />
+          <p class="about-text">{COPY.about.text}</p>
+          <ul class="about-points">
+            {COPY.about.points.map((point) => <li>{point}</li>)}
+          </ul>
+        </div>
+        <Image name="about" fallback="/assets/template/about.jpg" alt="" width={890} height={1000} class="about-image" />
+      </div>
+    </Section>
+
+    <Section id="services" requires="service" class="band band-gray">
+      <div class="wrap">
+        <h2 class="section-title">{COPY.services.title}</h2>
+        <Repeat name="service" min={1} max={6} class="service-grid">
+          {(item: Record<string, string>) => (
+            <article class="service-card" data-repeat-item>
+              <h3 data-field="service.title">{item['service.title']}</h3>
+              <p data-field="service.desc">{item['service.desc']}</p>
+            </article>
+          )}
+        </Repeat>
+      </div>
+    </Section>
+
+    <Section id="team" class="band">
+      <div class="wrap">
+        <h2 class="section-title">{COPY.team.title}</h2>
+        <ul class="team-grid">
+          {COPY.team.members.map((member) => (
+            <li class="member">
+              <img src={member.image} alt="" width="450" height="675" loading="lazy" decoding="async" />
+              <div class="member-info">
+                <p class="member-name">{member.name}</p>
+                <p class="member-role">{member.role}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Section>
+
+    <Section id="blog" needsArticles class="blog band band-gray">
+      <div class="wrap">
+        <h2 class="section-title">{COPY.blog.title}</h2>
+        <ArticleList limit={3} />
+        <p class="blog-more"><a href="/articles/">{COPY.blog.more}</a></p>
+      </div>
+    </Section>
+
+    <Section id="contact" class="contact band center">
+      <div class="wrap">
+        <h2 class="section-title">{COPY.contact.title}</h2>
+        <p class="contact-lead">{COPY.contact.lead}</p>
+        <ContactButtons />
+      </div>
+    </Section>
+  </main>
+</Layout>

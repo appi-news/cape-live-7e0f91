@@ -1,0 +1,49 @@
+{
+  "platform": {
+    "siteUrl": "https://cape-live-7e0f91.appi-news.workers.dev",
+    "gaId": null,
+    "gscToken": null
+  },
+  "fields": {
+    "org.name": "好牙牙醫診所",
+    "org.tagline": "",
+    "contact.phone": "02-1234-5678",
+    "contact.email": "hi@example.com",
+    "contact.address": "臺北市中正區某路 1 號",
+    "contact.line": "@goodteeth",
+    "contact.mapUrl": "https://www.google.com/maps/search/?api=1&query=%E8%87%BA%E5%8C%97%E5%B8%82%E4%B8%AD%E6%AD%A3%E5%8D%80%E6%9F%90%E8%B7%AF%201%20%E8%99%9F"
+  },
+  "repeats": {
+    "service": [
+      {
+        "service.title": "植牙",
+        "service.desc": ""
+      },
+      {
+        "service.title": "矯正",
+        "service.desc": ""
+      },
+      {
+        "service.title": "洗牙與牙周治療",
+        "service.desc": ""
+      }
+    ]
+  },
+  "sections": {
+    "hero": true,
+    "about": true,
+    "services": true,
+    "team": false,
+    "blog": true,
+    "contact": true,
+    "footer": true
+  },
+  "images": {},
+  "author": {
+    "name": "王小明",
+    "title": "院長",
+    "credentials": [
+      "牙醫師證書"
+    ]
+  }
+}

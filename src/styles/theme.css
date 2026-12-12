@@ -1,0 +1,52 @@
+/* 2098_health 的主題：白底、青檸綠點綴、藍色按鈕。
+   色彩一律 OKLCH；字級最小 1.125rem（18px）。
+   原版的青檸綠太亮，當文字或按鈕底色對比不足，所以只拿來做線條與圖示；
+   需要放字的地方用加深的綠。 */
+:root {
+  /* core 需要的必備 token */
+  --c-bg: oklch(1 0 0);
+  --c-surface: oklch(0.98 0.002 250);
+  --c-text: oklch(0.26 0 0);
+  --c-muted: oklch(0.45 0 0);
+  --c-link: oklch(0.45 0.12 262);
+  --c-accent: oklch(0.47 0.12 262);
+  --c-on-accent: oklch(1 0 0);
+  --c-border: oklch(0.88 0 0);
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-heading: var(--font-body);
+  --content-width: 73rem;
+
+  /* 這套自己的 token */
+  --white: oklch(1 0 0);
+  --ink: oklch(0.26 0 0);
+  --ink-deep: oklch(0.20 0 0);
+  --gray-600: oklch(0.45 0 0);
+  --gray-300: oklch(0.88 0 0);
+  --gray-100: oklch(0.98 0.002 250);
+  --lime: oklch(0.77 0.18 125);
+  --green-deep: oklch(0.46 0.12 128);
+  --blue: oklch(0.47 0.12 262);
+  --blue-deep: oklch(0.40 0.12 262);
+  --overlay: oklch(0.20 0 0 / 0.5);
+  --overlay-soft: oklch(0.20 0 0 / 0.2);
+  --on-dark: oklch(0.97 0 0);
+  --on-dark-muted: oklch(0.86 0 0);
+  --line-dark: oklch(1 0 0 / 0.16);
+  --shadow: oklch(0.20 0 0 / 0.12);
+  --clear: oklch(1 0 0 / 0);
+
+  --text-xs: 1.125rem;
+  --text-sm: 1.25rem;
+  --text-base: 1.375rem;
+  --text-lg: 1.75rem;
+  --text-xl: 2.25rem;
+}
+
+/* 深色區塊：把 core 元件用的 token 換成淺字深底 */
+.on-dark {
+  --c-text: var(--on-dark);
+  --c-muted: var(--on-dark-muted);
+  --c-link: var(--on-dark);
+  --c-border: var(--line-dark);
+  color: var(--c-text);
+}
